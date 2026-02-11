@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <style>
     body {
-      width: 200px;
+      width: 280px;
       padding: 10px;
       font-family: system-ui, -apple-system, sans-serif;
     }
-    
+
     button {
       width: 100%;
       padding: 8px;
@@ -19,30 +19,64 @@
       border-radius: 4px;
       cursor: pointer;
     }
-    
+
     button:hover {
       background-color: #1976d2;
     }
-    
-    select {
+
+    button.secondary {
+      background-color: #455a64;
+    }
+
+    button.secondary:hover {
+      background-color: #37474f;
+    }
+
+    select,
+    textarea {
       width: 100%;
       padding: 8px;
       margin: 5px 0;
+      box-sizing: border-box;
     }
-    
+
+    textarea {
+      min-height: 58px;
+      resize: vertical;
+    }
+
+    .stats {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #555;
+      background: #f2f5f8;
+      border-radius: 6px;
+      padding: 8px;
+      line-height: 1.5;
+    }
+
     #status {
       margin-top: 10px;
       text-align: center;
       color: #666;
+      font-size: 12px;
     }
   </style>
 </head>
 <body>
+  <button id="startAttentionBtn" class="secondary">开始标注模式</button>
+  <button id="syncAttentionBtn" class="secondary">同步标注数据</button>
+
+  <textarea id="focusNotes" placeholder="输入你希望模型重点贯穿的‘奶酪空洞路径’提示"></textarea>
+
   <select id="formatSelect">
     <option value="json">JSON格式</option>
     <option value="md">Markdown格式</option>
+    <option value="context-pack">Context Pack（重点推理）</option>
   </select>
+
   <button id="exportBtn">导出聊天记录</button>
+  <div class="stats" id="stats">重点: 0 ｜ 连线: 0 ｜ 消息: 0</div>
   <div id="status"></div>
   <script src="popup.js"></script>
 </body>
